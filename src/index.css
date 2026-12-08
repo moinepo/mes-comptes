@@ -104,7 +104,7 @@ a,
 .no-scrollbar {
   scrollbar-width: none;
 }
-:focus-visible {
+:where(button, a, [role='button'], select):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 12px;
