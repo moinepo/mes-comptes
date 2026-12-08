@@ -2,7 +2,7 @@
 
 Appli personnelle de budget, installable sur le téléphone (PWA). **Tout reste sur le téléphone** : aucun serveur, aucun compte, aucune donnée envoyée.
 
-![Maquette](docs/maquette.png)
+![Aperçu](docs/apercu-v1.png)
 
 ## Ce que fait la V1
 
