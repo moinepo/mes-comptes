@@ -1,4 +1,6 @@
 import { categorize, findRule, sortRules, suggestPattern } from '../core/categorize';
+import { reclassifyAll } from './classifier';
+import { personTransfer } from '../core/classify';
 import { cleanLabel } from '../core/labels';
 import { normalize, uid } from '../core/text';
 import type { Rule, Transaction } from '../core/types';
@@ -79,20 +81,38 @@ export async function learnRule(t: Transaction, categoryId: string): Promise<{ r
 
 /** Recalcule la catégorie de toutes les opérations non classées à la main. */
 export async function reapplyRules(): Promise<number> {
-  const rules = sortRules(await db.rules.toArray());
-  const all = await db.transactions.toArray();
-  const changed: Transaction[] = [];
-  for (const t of all) {
-    if (t.categorySource === 'manual') continue;
-    const n = categorize(t, rules);
-    if (n.categoryId !== t.categoryId || n.label !== t.label) changed.push(n);
-  }
-  await db.transactions.bulkPut(changed);
-  return changed.length;
+  return reclassifyAll();
 }
 
 export async function deleteRule(id: string) {
   await db.rules.delete(id);
+  await reclassifyAll();
+}
+
+/**
+ * Correction d'une catégorie : appliquée tout de suite, et retenue pour ce marchand
+ * (sauf pour un virement entre personnes, où le nom ne suffit pas à décider).
+ * Renvoie de quoi annuler.
+ */
+export async function correctCategory(t: Transaction, categoryId: string): Promise<{ learned: boolean; updated: number; undo: () => Promise<void> }> {
+  const before = await db.transactions.toArray();
+  const rulesBefore = await db.rules.toArray();
+  await setCategory(t.id, categoryId);
+  const learn = !personTransfer(t);
+  let updated = 0;
+  if (learn) updated = (await learnRule(t, categoryId)).updated;
+  else await reclassifyAll();
+  return {
+    learned: learn,
+    updated,
+    undo: async () => {
+      await db.transaction('rw', db.transactions, db.rules, async () => {
+        await db.rules.clear();
+        await db.rules.bulkPut(rulesBefore);
+        await db.transactions.bulkPut(before);
+      });
+    },
+  };
 }
 
 export async function setBalance(amount: number, date: string) {

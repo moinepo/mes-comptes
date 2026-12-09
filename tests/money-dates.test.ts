@@ -25,8 +25,10 @@ describe('montants', () => {
   });
 
   it('affiche à la française', () => {
-    expect(formatEUR(-2347)).toBe('− 23,47 €');
-    expect(formatEUR(123456, { sign: true })).toBe('+ 1 234,56 €');
+    // espaces insécables : « 18 € » ne se coupe jamais en fin de ligne
+    const nb = (x: string) => x.replace(/ /g, '\u00a0');
+    expect(formatEUR(-2347)).toBe(nb('− 23,47 €'));
+    expect(formatEUR(123456, { sign: true })).toBe(nb('+ 1 234,56 €'));
   });
 });
 

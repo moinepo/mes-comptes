@@ -29,7 +29,7 @@ describe('catégorisation automatique', () => {
   });
 
   it('ne confond pas un motif court avec un morceau de mot', () => {
-    expect(cat('ACHAT CB CAFE DE LA GARE 12.11.26')).toBeNull(); // "CAF" ≠ "CAFE"
+    expect(cat('ACHAT CB CAFE DE LA GARE 12.11.26')).not.toBe('revenus'); // "CAF" ≠ "CAFE"
     expect(cat('ACHAT CB TRANSACTION DIVERSE 12.11.26')).toBeNull(); // "ACTION" ≠ "TRANSACTION"
   });
 

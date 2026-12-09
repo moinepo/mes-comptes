@@ -54,6 +54,20 @@ export function parseLbpPages(pages: PdfTextItem[][]): ParsedStatement {
   }
   const startISO = start ? parseDate(start[1]) : null;
 
+  // titulaire : ligne "MR NOM PRENOM" de l'adresse (sert à reconnaître tes virements vers toi-même)
+  let holder: string | undefined;
+  for (const page of pages) {
+    for (const line of toLines(page)) {
+      const t = line.items.map((i) => i.str.trim()).join(' ').replace(/\s+/g, ' ');
+      const m = t.match(/^(?:MR|MME|MLLE|M\.?|MONSIEUR|MADAME)\s+([A-ZÀ-Ü' -]{3,60})$/);
+      if (m && !/\bOU\b|\bET\b/.test(m[1])) {
+        holder = m[1].trim();
+        break;
+      }
+    }
+    if (holder) break;
+  }
+
   const transactions: ParsedTx[] = [];
   let balance: ParsedStatement['balance'];
   let debitRight: number | null = null;
@@ -131,6 +145,7 @@ export function parseLbpPages(pages: PdfTextItem[][]): ParsedStatement {
     transactions: dedupeLines(transactions),
     balance,
     bank: 'La Banque Postale',
+    holder,
     skipped: 0,
   };
 }

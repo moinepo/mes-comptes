@@ -9,7 +9,7 @@ import type { Transaction } from '../../core/types';
 import { useApp } from '../AppContext';
 import { Page } from '../components/Layout';
 import { TxRow } from '../components/TxRow';
-import { Card, EmptyState, ScreenHeader } from '../components/ui';
+import { Card, EmptyState } from '../components/ui';
 import { useCatMap, useTransactions } from '../hooks/data';
 
 type Filter = 'all' | 'todo' | 'out' | 'in';
@@ -20,7 +20,7 @@ export function Operations() {
   const { openTx, categorize, remove } = useApp();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState('');
-  const [filter, setFilter] = useState<Filter>(params.get('filtre') === 'a-classer' ? 'todo' : 'all');
+  const [filter, setFilter] = useState<Filter>(params.get('filtre') === 'a-verifier' ? 'todo' : 'all');
   const [limit, setLimit] = useState(80);
   const catParam = params.get('cat');
   const monthParam = params.get('mois');
@@ -31,7 +31,7 @@ export function Operations() {
     const words = normalize(q).split(' ').filter(Boolean);
     const amountQuery = q.match(/^\s*(\d+(?:[.,]\d{1,2})?)\s*€?\s*$/)?.[1]?.replace(',', '.');
     return txs.filter((t) => {
-      if (filter === 'todo' && t.categoryId) return false;
+      if (filter === 'todo' && t.categorySource !== 'auto') return false;
       if (filter === 'out' && !isSpending(t, cats)) return false;
       if (filter === 'in' && !isIncome(t, cats)) return false;
       if (catParam && (catParam === 'none' ? t.categoryId : t.categoryId !== catParam)) return false;
@@ -65,7 +65,7 @@ export function Operations() {
 
   const chips: Array<{ id: Filter; label: string }> = [
     { id: 'all', label: 'Tout' },
-    { id: 'todo', label: 'À classer' },
+    { id: 'todo', label: 'À vérifier' },
     { id: 'out', label: 'Dépenses' },
     { id: 'in', label: 'Revenus' },
   ];
@@ -73,8 +73,8 @@ export function Operations() {
 
   return (
     <Page>
-      <ScreenHeader title="Opérations" />
-      <div className="sticky top-0 z-20 -mx-5 bg-bg/90 px-5 pt-[max(env(safe-area-inset-top),8px)] pb-3 backdrop-blur-xl">
+      <div className="pt-safe sticky top-0 z-20 -mx-5 bg-bg/90 px-5 pb-3 backdrop-blur-xl">
+        <h1 className="pt-3 pb-3 text-[26px] leading-tight font-extrabold tracking-tight">Opérations</h1>
         <label className="flex min-h-12 items-center gap-2.5 rounded-2xl bg-surface px-4 shadow-soft">
           <Search size={19} className="text-muted" />
           <input
@@ -118,8 +118,8 @@ export function Operations() {
       {txs && filtered.length === 0 && (
         <EmptyState
           icon={<SearchX size={34} />}
-          title={txs.length ? (filter === 'todo' ? 'Tout est classé 🎉' : 'Rien trouvé') : 'Aucune opération'}
-          text={txs.length ? (filter === 'todo' ? 'Chaque opération a sa catégorie.' : 'Essaie un autre mot ou un autre filtre.') : 'Importe un relevé ou ajoute une dépense avec le bouton +.'}
+          title={txs.length ? (filter === 'todo' ? 'Rien à vérifier 🎉' : 'Rien trouvé') : 'Aucune opération'}
+          text={txs.length ? (filter === 'todo' ? 'Toutes les catégories sont sûres.' : 'Essaie un autre mot ou un autre filtre.') : 'Importe un relevé ou ajoute une dépense avec le bouton +.'}
         />
       )}
 

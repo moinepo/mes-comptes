@@ -1,5 +1,5 @@
 import { analyzeCsv, applyMapping, decodeBytes, ImportError, type CsvAnalysis } from '../core/csv';
-import { categorize, sortRules } from '../core/categorize';
+import { classifyAll } from '../core/classify';
 import { withFingerprints } from '../core/fingerprint';
 import { cleanLabel } from '../core/labels';
 import { isOfx, parseOfx } from '../core/ofx';
@@ -7,6 +7,7 @@ import { isLbpStatement, parseLbpPages, type PdfTextItem } from '../core/pdf-lbp
 import { matchPending, merge } from '../core/reconcile';
 import { uid } from '../core/text';
 import type { Balance, CsvMapping, ImportRecord, ParsedStatement, Transaction } from '../core/types';
+import { reclassifyAll } from './classifier';
 import { db, getSetting, setSetting, SETTINGS } from './db';
 
 export { ImportError };
@@ -58,7 +59,8 @@ export interface ImportPreview {
   toAdd: Transaction[];
   duplicates: number;
   reconciled: number;
-  uncategorized: number;
+  /** Opérations classées par supposition (à vérifier si tu veux) */
+  guesses: number;
   periodStart?: string;
   periodEnd?: string;
 }
@@ -69,29 +71,29 @@ export async function prepareImport(statement: ParsedStatement, importId = uid()
     (await db.transactions.where('fingerprint').anyOf(withFp.map((t) => t.fingerprint)).toArray()).map((t) => t.fingerprint),
   );
   const fresh = withFp.filter((t) => !existing.has(t.fingerprint));
-  const rules = sortRules(await db.rules.toArray());
   const now = Date.now();
   let txs: Transaction[] = fresh.map((t, i) => {
     const c = cleanLabel(t.rawLabel);
-    return categorize<Transaction>(
-      {
-        id: uid(),
-        date: t.date,
-        amount: t.amount,
-        rawLabel: t.rawLabel,
-        label: c.label,
-        key: c.key,
-        categoryId: null,
-        categorySource: 'none',
-        source: 'import',
-        status: 'cleared',
-        importId,
-        fingerprint: t.fingerprint,
-        createdAt: now + i,
-      },
-      rules,
-    );
+    return {
+      id: uid(),
+      date: t.date,
+      amount: t.amount,
+      rawLabel: t.rawLabel,
+      label: c.label,
+      key: c.key,
+      categoryId: null,
+      categorySource: 'none',
+      source: 'import',
+      status: 'cleared',
+      importId,
+      fingerprint: t.fingerprint,
+      createdAt: now + i,
+    } satisfies Transaction;
   });
+  // classement automatique de tout, avec l'historique (séries, tes corrections passées)
+  const [existingAll, rules, savedHolder] = await Promise.all([db.transactions.toArray(), db.rules.toArray(), getSetting<string>(SETTINGS.holderName)]);
+  const classified = new Map(classifyAll([...existingAll, ...txs], rules, savedHolder ?? statement.holder).map((t) => [t.id, t]));
+  txs = txs.map((t) => classified.get(t.id) ?? t);
   const pending = await db.transactions.where('status').equals('pending').toArray();
   const matches = matchPending(txs, pending);
   txs = txs.map((t) => (matches.has(t) ? merge(t, matches.get(t)!) : t));
@@ -101,7 +103,7 @@ export async function prepareImport(statement: ParsedStatement, importId = uid()
     toAdd: txs,
     duplicates: withFp.length - fresh.length,
     reconciled: matches.size,
-    uncategorized: txs.filter((t) => !t.categoryId).length,
+    guesses: txs.filter((t) => t.categorySource === 'auto').length,
     periodStart: dates[0],
     periodEnd: dates[dates.length - 1],
   };
@@ -133,7 +135,9 @@ export async function commitImport(preview: ImportPreview, fileName: string): Pr
     await db.imports.add(record);
     if (useBalance) await setSetting(SETTINGS.balance, b);
     await setSetting(SETTINGS.lastImportAt, Date.now());
+    if (preview.statement.holder && !(await getSetting(SETTINGS.holderName))) await setSetting(SETTINGS.holderName, preview.statement.holder);
   });
+  await reclassifyAll();
   return record;
 }
 
@@ -151,6 +155,7 @@ export async function undoImport(importId: string) {
       if (cur && cur.date === rec.balance.date && cur.amount === rec.balance.amount) await setSetting(SETTINGS.balance, rec.prevBalance ?? null);
     }
   });
+  await reclassifyAll();
 }
 
 /** Import complet en une fois (utilisé par les tests et l'import d'exemple). */

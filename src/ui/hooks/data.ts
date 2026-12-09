@@ -42,3 +42,8 @@ export function useCategoriesByUsage(kind: 'expense' | 'income'): Category[] {
     return [...list.filter(fits).sort(byUse), ...list.filter((c) => !fits(c)).sort(byUse)];
   }, [cats, counts, kind]);
 }
+
+/** Opérations classées par supposition (l'appli n'était pas sûre) */
+export function useGuessCount(): number {
+  return useLiveQuery(() => db.transactions.filter((t) => t.categorySource === 'auto').count(), []) ?? 0;
+}

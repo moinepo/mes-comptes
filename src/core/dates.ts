@@ -118,3 +118,9 @@ export function relativeDay(iso: string, today = todayISO()): string {
   if (diff === 1) return 'hier';
   return formatDay(iso);
 }
+
+/** "13 janvier" */
+export function dayMonth(iso: string): string {
+  const [, m, d] = iso.split('-').map(Number);
+  return `${d === 1 ? '1er' : d} ${MONTHS[m - 1]}`;
+}

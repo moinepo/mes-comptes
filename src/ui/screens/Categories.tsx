@@ -152,6 +152,19 @@ function CategoryEditor({ cat, onClose }: { cat: Category | null; onClose: () =>
               { value: 'transfer', label: 'Hors dépenses' },
             ]}
           />
+          {d.kind === 'expense' && (
+            <div>
+              <Segmented<'yes' | 'no'>
+                value={d.essential ? 'yes' : 'no'}
+                onChange={(v) => set({ essential: v === 'yes' })}
+                options={[
+                  { value: 'yes', label: 'Indispensable' },
+                  { value: 'no', label: 'Plaisir' },
+                ]}
+              />
+              <p className="mt-1.5 px-1 text-[13px] text-muted">Le coach réserve l’argent des dépenses indispensables (courses, transport…). Les plaisirs sont pris sur ce que tu peux dépenser.</p>
+            </div>
+          )}
           <div className="grid grid-cols-8 gap-2">
             {PALETTE.map((c) => (
               <button key={c} onClick={() => set({ color: c })} aria-label={`Couleur ${c}`} className={`aspect-square rounded-full transition ${d.color === c ? 'ring-3 ring-accent ring-offset-2 ring-offset-surface' : ''}`} style={{ background: c }} />

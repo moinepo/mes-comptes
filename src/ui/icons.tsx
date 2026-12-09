@@ -1,7 +1,7 @@
 import {
   Banknote, Bike, BookOpen, Car, Coffee, Dumbbell, Gamepad2, Gift, GraduationCap, HeartPulse, Home, Laptop, Music,
   Package, PartyPopper, Plane, PawPrint, PiggyBank, Repeat, Shirt, ShoppingBag, ShoppingCart, Smartphone, Sparkles,
-  TrainFront, UtensilsCrossed, Wallet, Wrench, Baby, CircleHelp, type LucideIcon,
+  TrainFront, UtensilsCrossed, Wallet, Wrench, Baby, CircleHelp, Users, HandCoins, type LucideIcon,
 } from 'lucide-react';
 import type { Category } from '../core/types';
 
@@ -35,6 +35,8 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   baby: Baby,
   wrench: Wrench,
   sparkles: Sparkles,
+  users: Users,
+  handcoins: HandCoins,
 };
 
 export const PALETTE = ['#D9962B', '#E0714C', '#3E7BFA', '#8B6B4E', '#9B5DE5', '#00A3A3', '#E0559A', '#25A9B8', '#4C5FD5', '#CF4476', '#B8527A', '#7A7A88', '#2E9E5B', '#2F9E8F', '#8C8270', '#C2A14D'];

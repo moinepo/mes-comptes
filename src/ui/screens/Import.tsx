@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, CheckCircle2, FileText, FileUp, Loader2, Undo2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, FileText, FileUp, Loader2, Sparkles, Undo2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -19,7 +19,7 @@ type Step =
   | { s: 'reading' }
   | { s: 'mapping'; analysis: CsvAnalysis }
   | { s: 'preview'; preview: ImportPreview; askBalance: boolean }
-  | { s: 'done'; record: ImportRecord; uncategorized: number }
+  | { s: 'done'; record: ImportRecord }
   | { s: 'error'; message: string };
 
 /** Parcours d'import, utilisé seul (/import) ou dans le premier lancement. */
@@ -57,7 +57,7 @@ export function ImportFlow({ onDone, embedded = false }: { onDone?: (r: ImportRe
     const b = parseUserAmount(balanceInput.replace('-', ''));
     if (b != null) await setBalance(balanceInput.trim().startsWith('-') ? -b : b, todayISO());
     tap(20);
-    setStep({ s: 'done', record, uncategorized: preview.uncategorized });
+    setStep({ s: 'done', record });
   };
 
   return (
@@ -130,9 +130,17 @@ export function ImportFlow({ onDone, embedded = false }: { onDone?: (r: ImportRe
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <Stat n={step.preview.toAdd.length} label={step.preview.toAdd.length > 1 ? 'nouvelles opérations' : 'nouvelle opération'} strong />
               <Stat n={step.preview.duplicates} label="déjà connues, ignorées" />
-              <Stat n={step.preview.toAdd.length - step.preview.uncategorized} label="classées automatiquement" />
-              <Stat n={step.preview.reconciled} label="saisies retrouvées" />
             </div>
+            {step.preview.toAdd.length > 0 && (
+              <p className="mt-3 flex items-center gap-2 text-[14px] font-semibold">
+                <Sparkles size={16} className="shrink-0 text-accent" /> Toutes classées automatiquement
+              </p>
+            )}
+            {step.preview.reconciled > 0 && (
+              <p className="mt-1.5 text-[14px] text-muted">
+                {step.preview.reconciled} dépense{step.preview.reconciled > 1 ? 's' : ''} saisie{step.preview.reconciled > 1 ? 's' : ''} à la main retrouvée{step.preview.reconciled > 1 ? 's' : ''} (pas de doublon).
+              </p>
+            )}
             {step.preview.statement.balance && (
               <p className="mt-4 text-[14px] text-muted">
                 Solde lu dans le relevé : <b className="tabular text-text">{formatEUR(step.preview.statement.balance.amount)}</b> au {formatDay(step.preview.statement.balance.date)}
@@ -167,16 +175,11 @@ export function ImportFlow({ onDone, embedded = false }: { onDone?: (r: ImportRe
           <h2 className="text-2xl font-extrabold tracking-tight">C'est importé !</h2>
           <p className="max-w-xs text-[15px] text-muted">
             {step.record.added} opération{step.record.added > 1 ? 's' : ''} ajoutée{step.record.added > 1 ? 's' : ''}
-            {step.uncategorized > 0 ? `, dont ${step.uncategorized} à classer.` : ', toutes classées.'}
+            {' et classée'}{step.record.added > 1 ? 's' : ''}. Tes prévisions sont à jour.
           </p>
           <div className="mt-2 flex w-full max-w-xs flex-col gap-3">
-            {step.uncategorized > 0 && !embedded && (
-              <Button onClick={() => nav('/a-classer', { replace: true })}>
-                Classer maintenant <ArrowRight size={18} />
-              </Button>
-            )}
-            <Button variant={step.uncategorized > 0 && !embedded ? 'soft' : 'primary'} onClick={() => (onDone ? onDone(step.record) : nav('/', { replace: true }))}>
-              {embedded ? 'Continuer' : "Voir l'accueil"}
+            <Button onClick={() => (onDone ? onDone(step.record) : nav('/', { replace: true }))}>
+              {embedded ? 'Continuer' : 'Voir ce que je peux dépenser'} <ArrowRight size={18} />
             </Button>
             <button
               className="mt-1 flex items-center justify-center gap-1.5 py-2 text-[14px] font-semibold text-muted"

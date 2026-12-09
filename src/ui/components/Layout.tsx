@@ -1,21 +1,18 @@
-import { BarChart3, Home, List, MoreHorizontal, Plus, Wallet } from 'lucide-react';
+import { Home, List, PiggyBank, Plus, Settings } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../AppContext';
-import { useUncategorizedCount } from '../hooks/data';
 import { tap } from '../haptics';
 
 const TABS = [
   { to: '/', label: 'Accueil', icon: Home },
   { to: '/operations', label: 'Opérations', icon: List },
-  { to: '/budgets', label: 'Budgets', icon: Wallet },
-  { to: '/stats', label: 'Stats', icon: BarChart3 },
-  { to: '/plus', label: 'Plus', icon: MoreHorizontal },
+  { to: '/bilan', label: 'Bilan', icon: PiggyBank },
+  { to: '/reglages', label: 'Réglages', icon: Settings },
 ];
 
 export function TabBar() {
-  const toClassify = useUncategorizedCount();
   return (
     <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 backdrop-blur-xl" aria-label="Navigation principale">
       <div className="mx-auto flex max-w-lg justify-around px-2 pt-1.5 pb-1">
@@ -25,14 +22,13 @@ export function TabBar() {
             to={to}
             end={to === '/'}
             onClick={() => tap(5)}
-            className={({ isActive }) => `relative flex min-h-[54px] w-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive ? 'text-accent' : 'text-muted'}`}
+            className={({ isActive }) => `relative flex min-h-[54px] w-20 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive ? 'text-accent' : 'text-muted'}`}
           >
             {({ isActive }) => (
               <>
                 {isActive && <motion.span layoutId="tab-pill" className="absolute top-0.5 h-8 w-14 rounded-full bg-accent-soft" transition={{ type: 'spring', damping: 30, stiffness: 420 }} />}
                 <Icon size={23} strokeWidth={isActive ? 2.4 : 2} className="relative" />
                 <span className="relative">{label}</span>
-                {to === '/operations' && toClassify > 0 && <span className="absolute top-1 right-2.5 h-2.5 w-2.5 rounded-full bg-warn ring-2 ring-surface" aria-label={`${toClassify} à classer`} />}
               </>
             )}
           </NavLink>

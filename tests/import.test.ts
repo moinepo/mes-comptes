@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { analyzeCsv, applyMapping, decodeBytes } from '../src/core/csv';
 import { currentBalance } from '../src/core/stats';
 import type { ParsedStatement } from '../src/core/types';
-import { addManual, learnRule, setCategory } from '../src/db/actions';
+import { addManual, correctCategory } from '../src/db/actions';
 import { getSetting, useTestDb, type MesComptesDB } from '../src/db/db';
 import { importStatement, prepareImport, undoImport } from '../src/db/importer';
 
@@ -97,7 +97,7 @@ describe('import complet', () => {
 });
 
 describe('apprentissage', () => {
-  it('corriger une catégorie puis créer la règle reclasse les opérations similaires', async () => {
+  it('tout est classé, et une correction est retenue pour les opérations semblables', async () => {
     await importStatement(
       st([
         ['2026-10-28', -1089, 'ACHAT CB JEDOMIEU 27.10.26'],
@@ -106,11 +106,15 @@ describe('apprentissage', () => {
       'x',
     );
     const [first] = await db.transactions.orderBy('date').toArray();
-    expect(first.categoryId).toBeNull();
-    await setCategory(first.id, 'courses');
-    const { updated } = await learnRule((await db.transactions.get(first.id))!, 'courses');
-    expect(updated).toBe(1);
+    expect([first.categoryId, first.categorySource]).toEqual(['divers', 'auto']); // supposition
+    const r = await correctCategory(first, 'courses');
+    expect([r.learned, r.updated]).toEqual([true, 1]);
     expect((await db.transactions.toArray()).every((t) => t.categoryId === 'courses')).toBe(true);
+    // « Annuler » remet tout comme avant, règle comprise
+    await r.undo();
+    expect((await db.transactions.toArray()).map((t) => t.categoryId)).toEqual(['divers', 'divers']);
+    expect(await db.rules.where('origin').equals('user').count()).toBe(0);
+    await correctCategory(first, 'courses');
     // et les prochains imports l'appliquent automatiquement
     await importStatement(st([['2026-11-20', -900, 'ACHAT CB JEDOMIEU 19.11.26']]), 'y');
     expect((await db.transactions.orderBy('date').last())!.categoryId).toBe('courses');

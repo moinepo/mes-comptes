@@ -9,8 +9,10 @@ export interface Category {
   color: string; // couleur vive (graphiques, pastilles)
   kind: CategoryKind;
   order: number;
-  budget?: number | null; // centimes / mois (V2)
+  budget?: number | null; // centimes / mois (réservé)
   archived?: boolean;
+  /** dépense indispensable (courses, transport…) : le coach la réserve avant de te dire ce que tu peux dépenser */
+  essential?: boolean;
 }
 
 export type RuleSign = 'any' | 'debit' | 'credit';
@@ -29,7 +31,14 @@ export interface Rule {
 }
 
 export type TxSource = 'import' | 'manual';
-export type CategorySource = 'rule' | 'manual' | 'none';
+/**
+ * D'où vient la catégorie :
+ *  - 'manual' : choisie par toi (jamais modifiée par l'appli)
+ *  - 'rule'   : règle sûre (marchand connu, mot-clé, règle apprise)
+ *  - 'auto'   : meilleure supposition de l'appli (classée quand même, vérifiable)
+ *  - 'none'   : pas encore classée (transitoire)
+ */
+export type CategorySource = 'rule' | 'manual' | 'auto' | 'none';
 
 export interface Transaction {
   id: string;
@@ -72,6 +81,8 @@ export interface ParsedStatement {
   transactions: ParsedTx[];
   balance?: Balance;
   bank?: string;
+  /** titulaire du compte (lu dans le PDF) : sert à reconnaître tes virements vers toi-même */
+  holder?: string;
   /** lignes ignorées car illisibles */
   skipped: number;
 }
@@ -108,4 +119,20 @@ export interface ImportProfile {
   delimiter: string;
   mapping: CsvMapping;
   updatedAt: number;
+}
+
+/** Rentrée ou dépense prévue, ajoutée ou ajustée par toi. */
+export interface Planned {
+  id: string;
+  label: string;
+  amount: number; // centimes, signé (+ revenu, − dépense)
+  /** 'monthly' : chaque mois au jour `day` ; 'once' : une seule fois à `date` */
+  frequency: 'monthly' | 'once';
+  day?: number;
+  date?: string;
+  /** compter dessus dans le calcul « sans risque » */
+  sure: boolean;
+  categoryId?: string | null;
+  /** clé de la série détectée que cette prévision remplace (ajustement) */
+  seriesId?: string;
 }

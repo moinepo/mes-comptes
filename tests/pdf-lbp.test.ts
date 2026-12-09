@@ -12,6 +12,10 @@ const page1: PdfTextItem[] = [
   it_('Relevé édité le', 407, 747),
   it_('16 novembre 2026', 466, 747),
   it_('La Banque Postale - S.A.', 43, 53),
+  it_('MR', 312, 634, 11),
+  it_('DUPONT', 330, 634, 30),
+  it_('JEAN', 365, 634, 20),
+  it_('CHEZ MR DUPONT PAUL', 312, 626),
   it_('Vos opérations', 51, 470),
   it_('Date', 53, 450),
   it_('Opération', 90, 450),
@@ -66,6 +70,8 @@ describe('relevé PDF La Banque Postale', () => {
     expect(s.transactions[0].rawLabel).toBe('ACHAT CB PHARMACIE DU S 13.10.26\nCARTE NUMERO 674');
     expect(s.transactions[2].rawLabel).toBe('VIREMENT INSTANTANE DE\nM OU MME DUPONT SYLVIE');
   });
+
+  it('lit le titulaire du compte', () => expect(s.holder).toBe('DUPONT JEAN'));
 
   it('retrouve le nouveau solde', () => expect(s.balance).toEqual({ amount: 167143, date: '2026-11-13' }));
 });

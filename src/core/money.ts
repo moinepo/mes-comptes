@@ -54,13 +54,19 @@ const fmtShort = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
 /** 2347 → "23,47 €" ; avec sign: true → "+ 23,47 €" / "− 23,47 €" */
 export function formatEUR(cents: number, opts: { sign?: boolean; short?: boolean } = {}): string {
   const abs = Math.abs(cents) / 100;
-  const body = (opts.short && Number.isInteger(abs) ? fmtShort : fmt).format(abs).replace(/ /g, ' ');
-  const prefix = cents < 0 ? '− ' : opts.sign && cents > 0 ? '+ ' : '';
-  return `${prefix}${body} €`;
+  const body = (opts.short && Number.isInteger(abs) ? fmtShort : fmt).format(abs).replace(/[  ]/g, ' ');
+  const prefix = cents < 0 ? '− ' : opts.sign && cents > 0 ? '+ ' : '';
+  return `${prefix}${body} €`;
 }
 
 /** Saisie clavier ("12,5") → centimes positifs */
 export function parseUserAmount(s: string): number | null {
   const v = parseAmount(s.replace(/[^\d.,]/g, ''));
   return v == null ? null : Math.abs(v);
+}
+
+/** Montant arrondi à l'euro inférieur, sans centimes ("42 €") — pour ce que tu peux dépenser */
+export function euros(cents: number, opts: { sign?: boolean } = {}): string {
+  const whole = cents >= 0 ? Math.floor(cents / 100) * 100 : -Math.ceil(-cents / 100) * 100;
+  return formatEUR(whole, { ...opts, short: true });
 }
