@@ -358,12 +358,75 @@ Chaque membre a ses jauges (🍽️ faim, ❤️ santé, 🙂 moral, 🤝 confia
 
 ---
 
-## 9. Le style
+## 8 quater. Encore plus de contenu
 
-- **Couleurs** : bleu Méditerranée, blanc calcaire, ocre soleil. Sépia pour le flashback des années 70.
-- **Décor** : le port, les ferries, les grues, la Bonne Mère, le Château d'If au large.
+### Au boulot
+- **🔧 Le garage de fouille** : une voiture suspecte part au garage. Tu la démontes pièce par pièce
+  (portières, roue de secours, réservoir, tableau de bord, double fond sous les sièges). Chaque pièce
+  démontée prend du temps, et remonter la voiture d'un innocent aussi.
+- **🖋️ Le faussaire** : un méchant récurrent qui fabrique les faux papiers. Chaque semaine, ses faux
+  s'améliorent (bon filigrane, encre UV imitée), et toi tu débloques de nouveaux outils pour les repérer.
+  Le démasquer est un arc de l'histoire.
+- **👮 Les collègues** :
+  - **le ripou**, qui touche des enveloppes et peut te piéger pour se couvrir ;
+  - **le bleu**, à former : ses erreurs retombent sur toi, mais il peut devenir ton meilleur allié ;
+  - **la cheffe syndicale**, avec les grèves et les blocages du port par les dockers ;
+  - le pot de départ, les rivalités, les promotions.
+- **🎩 Les VIP intouchables** : le neveu du maire, un footballeur star, un diplomate (immunité),
+  un élu local. On te demande de « fermer les yeux ». Les contrôler peut coûter ta carrière, les laisser
+  passer peut coûter ta réputation.
+
+### Enquête et justice
+- **🤫 Les indics** : recruter des informateurs (le patron du bar, un docker, un détenu relâché),
+  les payer, les protéger. S'ils sont grillés, ils disparaissent ou se retournent contre toi.
+- **📟 Les messages codés** : décoder les SMS des trafiquants (« les oursins sont frais » = la cargaison
+  arrive, « la mamie est malade » = la police est là). Le code change d'une partie à l'autre.
+- **⚖️ Le procès** : tes grosses affaires passent au tribunal. Tu témoignes et tu présentes les preuves.
+  Une preuve mal récoltée (fouille sans motif, saisie mal notée) et le trafiquant est relâché pour vice
+  de procédure. Il revient alors plus fort.
+- **🚓 La guerre douane-police** : la police judiciaire veut récupérer tes affaires et le mérite.
+  Partager tes infos (alliance, enquêtes communes) ou tout garder pour toi (rivalité, coups bas).
+
+### Vie perso
+- **🦜 Le perroquet bavard** : un perroquet saisi que tu ramènes chez toi. Il répète ce qu'il entend…
+  y compris tes coups de téléphone secrets, devant ta femme, au pire moment.
+- **🍲 Le dimanche bouillabaisse** : un mini-jeu de cuisine en famille (choisir les poissons au marché,
+  l'ordre de cuisson, la rouille). Réussie, elle fait remonter le moral et la confiance de tout le monde.
+- **🔥 Les menaces du réseau** : quand tu deviens gênant, ta voiture brûle, des lettres anonymes
+  arrivent, quelqu'un suit ta fille. Tu protèges ta famille, tu déménages, tu demandes une protection…
+  ou tu cèdes.
+- **📰 Le journal et les réseaux** : chaque matin, la une du *Canard du Vieux-Port* réagit à tes actions.
+  Les vidéos de Kévin l'influenceur deviennent virales et font monter ou plonger ta réputation.
+
+### Bonus
+- **🔨 Les enchères des saisies** : racheter pas cher les objets saisis (voiture de luxe, bateau,
+  montres, scooters). Mais si tu achètes ce que tu as saisi toi-même, l'inspection se pose des questions.
+- **🦹 Le mode contrebandier** : un mode inversé où tu joues le trafiquant. Tu prépares ta valise,
+  tu choisis tes cachettes, tu répètes ton mensonge et tu passes devant un douanier contrôlé par le jeu.
+- **🧑‍✈️ La création de personnage** : homme ou femme, apparence, uniforme ; décorer sa guérite
+  (photos de famille, plantes, écharpe de foot, radio, porte-bonheur).
+- **🎧 L'ambiance sonore** : une radio locale inventée (*Radio Vieux-Port*) avec infos trafic, météo du
+  mistral et dédicaces ; des voix avec l'accent ; les mouettes, les cornes de ferry et les tampons qui claquent.
+
+---
+
+## 9. Le style : BD marseillaise
+
+**Choix validé :** une bande dessinée soignée, dessinée en code (SVG) et non en images générées.
+Ce style permet de générer des milliers de voyageurs différents, d'animer chaque élément et de garder le jeu léger.
+
+- **Trait** : contours noirs nets, aplats de couleur, ombres franches d'un seul côté, trame de points dans le ciel.
+- **Personnages** : expressifs et un peu caricaturés. Visages assemblés en pièces détachées
+  (tête, peau, cheveux, barbe, lunettes, chapeau, humeur) à partir de la graine de partie.
+- **Couleurs du jour** : bleu Méditerranée, blanc calcaire, ocre et orange soleil.
+- **Ambiance de nuit (polar)** : bleu nuit, fenêtres et lampadaires orange, reflets sur l'eau.
+- **Flashback années 70** : sépia.
+- **Typographies** : Bangers (titres, interface, boutons), Patrick Hand (dialogues), Courier Prime (documents).
+- **Décor** : le port, les ferries, les grues, la Bonne Mère rayée et sa statue dorée, le Château d'If, les pointus.
 - **Dialogues** avec l'accent : *peuchère, fada, ça m'escagasse, tranquille, oh gari*.
 - Tout se joue à la souris ou au doigt.
+
+Les maquettes de référence (guérite le jour, la nuit, et voyageurs générés) servent de modèle.
 
 ---
 
@@ -390,7 +453,16 @@ Chaque membre a ses jauges (🍽️ faim, ❤️ santé, 🙂 moral, 🤝 confia
 - [ ] **Étape 19** : la carte du quartier, les groupes, les services et les investissements
 - [ ] **Étape 20** : le téléphone, la double vie et les alibis
 - [ ] **Étape 21** : les vices, les hallucinations et la désintox
-- [ ] **Étape 22** : les mini-jeux (pétanque, karaoké, boxe) et les petits boulots
+- [ ] **Étape 22** : les mini-jeux (pétanque, karaoké, boxe, bouillabaisse) et les petits boulots
+- [ ] **Étape 23** : le garage de fouille et le faussaire
+- [ ] **Étape 24** : les collègues, les VIP et les grèves
+- [ ] **Étape 25** : les indics, les messages codés et la guerre douane-police
+- [ ] **Étape 26** : le procès et le vice de procédure
+- [ ] **Étape 27** : les menaces du réseau, le perroquet, le journal et les réseaux
+- [ ] **Étape 28** : les enchères des saisies
+- [ ] **Étape 29** : la création de personnage et la déco de la guérite
+- [ ] **Étape 30** : l'ambiance sonore et Radio Vieux-Port
+- [ ] **Étape 31** : le mode contrebandier
 
 ---
 
