@@ -324,7 +324,7 @@ Chaque membre a ses jauges (🍽️ faim, ❤️ santé, 🙂 moral, 🤝 confia
 - **🍸 Le pastis** : moral en hausse, mais réflexes en baisse le lendemain matin.
 - **💊 La drogue** : consommer une partie des saisies. Effets du moment (énergie, moral), puis la
   descente. L'écran déraille pendant les hallucinations (les mouettes parlent, la Bonne Mère danse, les
-  valises chantent du Jul… en version instrumentale inventée). Une jauge de **dépendance** monte.
+  valises rappent en marseillais). Une jauge de **dépendance** monte.
   Contrôles surprises au boulot, argent qui file, famille qui s'inquiète. Désintox possible.
 - **🎰 Les jeux** : paris sur les matchs de l'OM, poker clandestin au bar, PMU. Tu peux tout gagner ou tout perdre.
 - **🚬 La cigarette** : les cartouches saisies sont si tentantes…
