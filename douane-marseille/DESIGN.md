@@ -207,7 +207,7 @@ Voir §4.4.
 Il n'y a pas « 6 fins » écrites à l'avance. **La fin est assemblée** à partir de ce que tu as fait
 pendant toute la partie, comme un puzzle. Chaque partie raconte une histoire différente.
 
-### 8.1 Les 10 fils de l'histoire
+### 8.1 Les 13 fils de l'histoire
 À la fin, chaque fil tombe sur un dénouement selon tes choix :
 
 | Fil | Dénouements possibles |
@@ -222,8 +222,11 @@ pendant toute la partie, comme un puzzle. Chaque partie raconte une histoire dif
 | 🏘️ **Le quartier** | Héros du Panier · « La balance » · Inconnu·e · Légende |
 | ❤️ **L'amour** | En couple avec la voisine · Seul·e et heureux·se · Cœur brisé · Mariage à la Bonne Mère |
 | 🐕 **Fanny la chienne** | Médaillée · Adoptée chez toi · Partie avec Dédé |
+| 💔 **Le couple** | Plus amoureux qu'avant · Réconciliés · Séparés · Divorce et garde partagée · Nouvelle vie avec ton amant·e |
+| 🍾 **La santé et les vices** | En pleine forme · Accro au pastis · Sorti·e de désintox · Joueur·se ruiné·e · Champion·ne de pétanque |
+| 🏘️ **Le commerce** | Patron·ne du bar · Roi ou reine des panisses · Rien du tout · Commerce de façade saisi |
 
-Cela fait **plus de 2 millions de combinaisons**. Certaines sont impossibles (on ne peut pas être
+Cela fait **plus de 100 millions de combinaisons**. Certaines sont impossibles (on ne peut pas être
 chef du port et aux Baumettes), mais il en reste des centaines de milliers.
 
 ### 8.2 Une fin qui raconte TA partie
@@ -271,6 +274,90 @@ chef du port et aux Baumettes), mais il en reste des centaines de milliers.
 
 ---
 
+## 8 ter. Inspiré du genre « survie familiale » : la vie à gérer
+
+Inspiration : les jeux de survie où l'on rafle ses affaires en temps limité, puis où l'on gère
+sa famille jour après jour à travers un journal et des choix. Ici, à la sauce marseillaise.
+
+### 8 ter.1 ⏱️ Les moments « 60 secondes chrono »
+Des scènes d'urgence en vue de dessus, où tu cours dans un lieu en attrapant tout ce que tu peux :
+- **🚨 Perquisition !** L'inspection monte l'escalier. Tu as 60 secondes pour planquer liasses,
+  saisies détournées et téléphone secret dans l'appart (sous le lit, dans le frigo, dans le pot de tapenade,
+  derrière le cadre de la Bonne Mère…). Chaque planque a ses chances d'être trouvée.
+- **🏃 La cavale.** Le réseau ou la police arrive : 60 secondes pour faire ton sac (argent, papiers,
+  photos de famille, le chat, la boîte à oursins…) et choisir qui tu emmènes. Ensuite, tu survis
+  en planque dans un **cabanon des Calanques** : rations, eau, moral, sorties risquées pour le ravitaillement.
+- **🌬️ Coup de mistral au port.** 60 secondes pour rattraper les preuves et les papiers qui s'envolent sur le quai.
+- **📦 Descente au hangar.** 60 secondes pour saisir le maximum de marchandises avant que les trafiquants reviennent.
+
+### 8 ter.2 📔 Le journal du soir
+- Chaque soir, une page du journal raconte la journée avec des événements et des **choix** :
+  « Ta fille veut aller à une soirée sur la plage », « Le frigo est vide », « La voisine a entendu des bruits »,
+  « Quelqu'un a glissé une enveloppe sous la porte ».
+- Les choix ont des effets immédiats et des conséquences qui reviennent plusieurs jours plus tard.
+
+### 8 ter.3 🏠 La maison à gérer
+- **Le frigo et les courses** : de quoi manger pour toute la famille. Sinon, les jauges baissent.
+- **Les objets** qui cassent et se réparent : chauffe-eau, clim, télé (indispensable les soirs de match), mobylette.
+- **Les améliorations** : clim, écran géant, aquarium, coffre-fort caché, caméra devant la porte, terrasse avec vue.
+- **Déménager** : du petit appart du Panier au T4 avec vue sur la mer… ou au studio miteux si ça tourne mal.
+
+### 8 ter.4 👨‍👩‍👧‍👦 La famille et ses jauges
+Chaque membre a ses jauges (🍽️ faim, ❤️ santé, 🙂 moral, 🤝 confiance en toi) et son histoire :
+- **Ta femme ou ton mari** (au choix au début de la partie) : son propre travail, ses envies, sa confiance.
+- **Ta fille** : l'école, les baskets, ses fréquentations, ses rêves.
+- **Ton fils ado** : traîne avec des gens louches au quartier. Tu le recadres, tu l'inscris à la boxe, ou tu fermes les yeux.
+- **Ta mère** : malade, médicaments chers, mais elle a toujours le bon conseil.
+- **Ton frère** : voir §6.10.
+- **Minou, le chat** : vole la nourriture et dort sur les preuves.
+
+### 8 ter.5 💔 La double vie (tromper sa femme ou son mari)
+- Une **liaison secrète** possible avec un personnage croisé au port, au bar ou au quartier. Rien de montré : écran noir.
+- **Les alibis à tenir** : le jeu retient ce que tu as raconté. Si tu dis que tu étais « de garde au port »
+  et que ton collègue dit le contraire au barbecue, c'est la catastrophe.
+- **Les indices à effacer** : messages sur le téléphone, ticket de resto à deux, parfum, rouge à lèvres.
+- **La jauge de soupçon du couple** : disputes, sms suspects, interrogatoire à la maison (tu passes de l'autre côté du bureau).
+- **Le piège** : un trafiquant a des photos et te fait chanter pour que tu laisses passer un conteneur.
+- **Les conséquences** : réconciliation, séparation, divorce, garde des enfants, ou nouvelle vie avec ton amant·e.
+
+### 8 ter.6 🍾 Les vices
+- **🍸 Le pastis** : moral en hausse, mais réflexes en baisse le lendemain matin.
+- **💊 La drogue** : consommer une partie des saisies. Effets du moment (énergie, moral), puis la
+  descente. L'écran déraille pendant les hallucinations (les mouettes parlent, la Bonne Mère danse, les
+  valises chantent du Jul… en version instrumentale inventée). Une jauge de **dépendance** monte.
+  Contrôles surprises au boulot, argent qui file, famille qui s'inquiète. Désintox possible.
+- **🎰 Les jeux** : paris sur les matchs de l'OM, poker clandestin au bar, PMU. Tu peux tout gagner ou tout perdre.
+- **🚬 La cigarette** : les cartouches saisies sont si tentantes…
+- **Rien n'est montré comme une solution** : chaque vice a un coût qui finit par se voir sur la famille, le boulot ou la santé.
+
+### 8 ter.7 🏘️ Gérer le quartier
+- **Une carte du quartier** : le Panier, le Vieux-Port, Noailles, la Joliette, avec le bar, la boulangerie,
+  le PMU, la salle de boxe, l'église, le kebab, l'épicerie de nuit.
+- **Les groupes du quartier** et ta réputation auprès de chacun : commerçants, pêcheurs, mamies,
+  jeunes, collègues douaniers, et le réseau.
+- **Les services rendus** : réparer la mobylette du boulanger, aider la mamie à monter ses courses,
+  « oublier » un PV. Chaque service ouvre une porte (infos, réductions, alibis).
+- **Investir** : racheter le bar, ouvrir une baraque à panisses, financer le club de foot des jeunes.
+  Les commerces rapportent de l'argent… et parfois servent à blanchir.
+- **Les événements de quartier** : fête du Panier, match diffusé sur la place, barbecue sur les toits,
+  pétanque, procession de la Chandeleur avec les navettes, coupure d'eau, grève des éboueurs.
+- **Les tensions** : quand le réseau prend trop de place, les commerçants ferment et le quartier se vide.
+  Ton action au port change l'ambiance de la rue.
+
+### 8 ter.8 📱 Le téléphone
+- SMS de ta femme, de ta liaison, de ton frère, de Dédé, du Commandant Castagne et du groupe de quartier.
+- **Le risque du mauvais destinataire** : envoyer « J'arrive mon cœur » au Commandant Castagne.
+- Un deuxième téléphone secret, pratique mais très dangereux en cas de perquisition.
+
+### 8 ter.9 🎉 Autres trucs fun
+- **Petits boulots du soir** : chauffeur VTC, vente de panisses sur la plage, videur de boîte.
+- **Le sport** : boxe (plus fort·e aux interpellations), footing sur la Corniche (moins de fatigue).
+- **Les grandes occasions** : anniversaire, mariage à la Bonne Mère, naissance d'un bébé, communion.
+- **Le karaoké au bar** : un mini-jeu de rythme.
+- **La pétanque** : un mini-jeu d'adresse, où tu peux parier.
+
+---
+
 ## 9. Le style
 
 - **Couleurs** : bleu Méditerranée, blanc calcaire, ocre soleil. Sépia pour le flashback des années 70.
@@ -298,6 +385,12 @@ chef du port et aux Baumettes), mais il en reste des centaines de milliers.
 - [ ] **Étape 14** : les fins assemblées (10 fils, une du journal, titres, épilogues)
 - [ ] **Étape 15** : le Livre des fins et les succès
 - [ ] **Étape 16** : la relève (jouer la génération suivante) et le mode Carrière sans fin
+- [ ] **Étape 17** : le journal du soir et les jauges de chaque membre de la famille
+- [ ] **Étape 18** : les moments « 60 secondes chrono » (perquisition, cavale, mistral, hangar)
+- [ ] **Étape 19** : la carte du quartier, les groupes, les services et les investissements
+- [ ] **Étape 20** : le téléphone, la double vie et les alibis
+- [ ] **Étape 21** : les vices, les hallucinations et la désintox
+- [ ] **Étape 22** : les mini-jeux (pétanque, karaoké, boxe) et les petits boulots
 
 ---
 
