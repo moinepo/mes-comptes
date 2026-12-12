@@ -202,16 +202,72 @@ Voir §4.4.
 
 ---
 
-## 8. Les fins
+## 8. Les fins : un nombre quasi infini
 
-| Fin | Condition |
+Il n'y a pas « 6 fins » écrites à l'avance. **La fin est assemblée** à partir de ce que tu as fait
+pendant toute la partie, comme un puzzle. Chaque partie raconte une histoire différente.
+
+### 8.1 Les 10 fils de l'histoire
+À la fin, chaque fil tombe sur un dénouement selon tes choix :
+
+| Fil | Dénouements possibles |
 |---|---|
-| 🏅 **Chef de la douane du port** | Honnête et efficace |
-| 🏝️ **Retraite dorée** | Corrompu·e mais jamais pris·e |
-| 🔒 **Les Baumettes** | Attrapé·e par l'inspection |
-| 🏰 **Évadé·e du Château d'If** | Enfermé·e au Château d'If puis évadé·e |
-| 👨‍👩‍👧 **Baraque à panisses** | Tu quittes la douane pour ta famille |
-| 🕵️ **Fin secrète** | La Bande de la Bonne Mère entièrement démantelée grâce au mur d'enquête |
+| 💼 **Carrière** | Chef du port · Douanier·ère de base · Muté·e en Lozère · Viré·e · Démission · Reconverti·e en flic |
+| ⛓️ **Liberté** | Libre · En cavale en Espagne · Aux Baumettes · Évadé·e du Château d'If |
+| 💶 **Argent** | Ruiné·e · Endetté·e · Juste ce qu'il faut · À l'aise · Villa secrète à Cassis |
+| 👨‍👩‍👧 **Famille** | Unie · Fâchée · Partie · Réconciliée |
+| 🍕 **Ton frère** | Aux Baumettes · Rangé (vraie pizzeria) · Devenu caïd · En cavale · Témoin protégé |
+| 🕸️ **La Bande de la Bonne Mère** | Démantelée · Affaiblie · Intacte · Tu en es le chef · Remplacée par un autre réseau |
+| 🎣 **Tonton Dédé** | Arrêté · Pêcheur honnête · Roi de la contrebande · Ton associé · Retraité en Corse |
+| 🏘️ **Le quartier** | Héros du Panier · « La balance » · Inconnu·e · Légende |
+| ❤️ **L'amour** | En couple avec la voisine · Seul·e et heureux·se · Cœur brisé · Mariage à la Bonne Mère |
+| 🐕 **Fanny la chienne** | Médaillée · Adoptée chez toi · Partie avec Dédé |
+
+Cela fait **plus de 2 millions de combinaisons**. Certaines sont impossibles (on ne peut pas être
+chef du port et aux Baumettes), mais il en reste des centaines de milliers.
+
+### 8.2 Une fin qui raconte TA partie
+- **La une du journal** : un faux quotidien inventé, *Le Canard du Vieux-Port*, avec un gros titre
+  généré (« UN DOUANIER DU PANIER DÉMANTÈLE LA BANDE DE LA BONNE MÈRE » ou
+  « SCANDALE AU PORT : LE DOUANIER AVAIT UNE VILLA À CASSIS »).
+- **Les détails de ta partie** : ta plus grosse saisie, le nombre d'oursins confisqués, le pot-de-vin
+  que tu as refusé, la phrase culte que tu as dite au Commandant Castagne.
+- **« Que sont-ils devenus ? »** : un épilogue pour chaque personnage croisé (Mamie Josette, Kévin,
+  les détenus, les voisins…).
+- **Un titre unique** assemblé à partir de tes choix : *« Le Fada Incorruptible du Vieux-Port »*,
+  *« La Reine des Calanques »*, *« Le Roi de l'Oursin Clandestin »*…
+- **Un épilogue « 10 ans plus tard »**.
+
+### 8.3 Le Livre des fins
+- Un carnet qui collectionne les dénouements découverts pour chaque fil, ainsi que les titres et les unes de journal.
+- Des **succès** : « Zéro pot-de-vin », « 100 oursins saisis », « Évadé·e sans se mouiller »…
+- Il donne envie de rejouer pour compléter la collection.
+
+### 8.4 La relève (rejouer à l'infini)
+- Une fois la partie finie, tu peux continuer **20 ans plus tard en jouant ta fille** (ou un neveu)
+  qui entre à son tour à la douane.
+- Le monde garde la mémoire de ta partie : si tu étais corrompu·e, ta fille porte ta réputation ;
+  si ton frère est devenu caïd, il est maintenant le grand méchant.
+- Chaque génération ajoute une page à l'histoire de la famille. On peut jouer sans fin.
+
+### 8.5 Le mode Carrière sans fin
+- Pas de limite de 15 jours : les jours s'enchaînent avec des voyageurs, des réseaux et des
+  événements toujours nouveaux, jusqu'à la retraite… ou aux Baumettes.
+
+---
+
+## 8 bis. Des parties qui ne se ressemblent jamais
+
+- **Voyageurs générés** : visages assemblés (cheveux, yeux, lunettes, moustache, casquette de l'OM…),
+  noms, provenances, papiers et cachettes tirés au hasard. Des milliers de voyageurs différents.
+- **Les mensonges générés** : chaque voyageur a une histoire et un niveau de nervosité, avec des contradictions à repérer.
+- **La Bande de la Bonne Mère change à chaque partie** : son chef, ses membres, ses cachettes
+  et ses bateaux sont tirés au hasard. On ne peut pas apprendre la réponse par cœur.
+- **Des événements aléatoires** : mistral, canicule, grève des dockers, coupure de courant au scanner,
+  inspection surprise, la mère qui tombe malade, un voisin qui déménage…
+- **Une graine de partie** : un code (par exemple `PASTIS-4821`) pour rejouer exactement la même partie
+  ou défier un pote sur la même.
+- **Les rumeurs du quartier** : au bar, les rumeurs changent selon ce que tu as fait (vraies ou fausses).
 
 ---
 
@@ -239,7 +295,9 @@ Voir §4.4.
 - [ ] **Étape 11** : la prison du joueur, le Château d'If et l'évasion
 - [ ] **Étape 12** : ton frère et le blanchiment
 - [ ] **Étape 13** : le flashback French Connection
-- [ ] **Étape 14** : les fins
+- [ ] **Étape 14** : les fins assemblées (10 fils, une du journal, titres, épilogues)
+- [ ] **Étape 15** : le Livre des fins et les succès
+- [ ] **Étape 16** : la relève (jouer la génération suivante) et le mode Carrière sans fin
 
 ---
 
