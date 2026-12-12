@@ -1,0 +1,248 @@
+# ⚓ Douane du Vieux-Port — Document de conception
+
+> Jeu web (HTML / CSS / JavaScript), jouable sur ordinateur et téléphone.
+> Ce document regroupe toutes les idées du jeu. On le met à jour à chaque nouvelle idée.
+
+---
+
+## 1. Le pitch
+
+Tu es douanier·ère au port de Marseille. Le jour, tu contrôles les voyageurs des ferries,
+fouilles les bagages, scannes les conteneurs et traques les trafiquants des Calanques
+à Noailles. Le soir, tu rentres dans ton petit appart du Panier où t'attendent les
+factures, la famille… et ton frère et ses combines.
+
+Rester honnête et galérer pour payer le loyer, ou arrondir les fins de mois et risquer
+les Baumettes ? À toi de choisir.
+
+**Ton :** coloré, plein d'humour et d'accent marseillais, mais avec de vrais dilemmes.
+
+**Règle pour les références :** vrais lieux et vrais clubs de Marseille, mais réseaux,
+gangs et personnages **inventés** : aucun vrai criminel ni vraie personne.
+La drogue reste ce que tu saisis dans le jeu, sans détails réalistes.
+Les règles douanières (plafonds de cigarettes, saisons des oursins…) sont simplifiées
+et inspirées du réel, sans être exactes.
+
+---
+
+## 2. La boucle de jeu
+
+```
+JOUR (au travail)            SOIR (à la maison)             NUIT
+Contrôles, fouilles,   →     Factures, famille,       →     Événements, enquête,
+missions spéciales           activités, voisins             sauvegarde
+      ↓                            ↓
+  argent, fatigue,             moral, repos,
+  soupçon, indices             dépenses, dilemmes
+```
+
+- **Le travail** apporte de l'argent, mais aussi de la fatigue et des choix moraux.
+- **La maison** coûte de l'argent et du repos, et apporte du moral.
+- **Le moral** rend plus efficace au travail.
+- **Les pots-de-vin** rapportent beaucoup, mais font monter le soupçon, avec la prison comme risque.
+
+Une partie dure environ **15 jours**.
+
+---
+
+## 3. Le travail : le terminal ferry
+
+Les bateaux arrivent d'**Ajaccio, Bastia, Alger, Tunis, Gênes**, plus des **paquebots de croisière**.
+Vue depuis la guérite : le port, les ferries, les grues et la Bonne Mère au loin.
+
+### 3.1 Les papiers
+- Carte d'identité ou passeport, billet de ferry, carte grise, déclaration de douane.
+- Pièges : document expiré, photo différente, nom mal orthographié, billet pour le mauvais bateau,
+  voiture qui n'est pas au nom du conducteur, tampon faux.
+- Une loupe révèle les détails (filigrane, encre qui bave).
+
+### 3.2 La fouille (le cœur du jeu)
+- Ouvrir la valise, le coffre ou le cabas, puis sortir les objets un par un.
+- Un scanner à rayons X, des doubles fonds, des objets à ouvrir ou à couper.
+- **Illégal :** trop de cartouches de cigarettes, faux maillots de l'OM, faux sacs de luxe,
+  oursins hors saison, mérou, corail rouge, plus de 10 000 € en liquide non déclarés,
+  animaux protégés (tortues, perroquets), drogue, faux billets, fumigènes.
+- **Louche mais légal :** saucisson corse, savon de Marseille, navettes, panisses, pastis
+  en quantité raisonnable, œufs de poutargue avec facture.
+
+### 3.3 L'interrogatoire
+- « Vous avez quelque chose à déclarer ? », « C'est à qui, ça ? », « Motif du voyage ? »
+- Les menteurs se trahissent : contradictions, nervosité, mauvaise foi.
+
+### 3.4 La décision
+✅ Laisser passer · 📝 Faire payer une taxe · 🚨 Saisir et placer en garde à vue
+
+### 3.5 Les événements du jour
+- **🌬️ Mistral** : les papiers s'envolent, il faut les rattraper.
+- **⚽ Soir de match** : supporters, faux maillots, fumigènes, chants (voir §6.6).
+- **🚢 Jour de croisière** : touristes perdus, papiers dans tous les sens.
+- **🐦 Les mouettes** volent des objets sur le bureau.
+- **☀️ Canicule** : la fatigue monte plus vite.
+
+---
+
+## 4. La garde à vue et la prison
+
+### 4.1 La cellule du terminal
+- **3 places** seulement. Quand c'est plein : relâcher quelqu'un ou transférer aux Baumettes (ça prend du temps).
+- Les détenus parlent pendant que tu travailles : supplications, menaces, **tuyaux**
+  (« Relâche-moi et je te dis où Dédé cache ses oursins demain »).
+- Les interrogatoires prolongés permettent de récupérer des indices pour le mur d'enquête.
+
+### 4.2 Le joueur peut finir en prison
+- Une jauge de **soupçon** monte avec les pots-de-vin et les erreurs suspectes.
+- L'**inspection** peut fouiller ta guérite par surprise.
+- Si tu es pris : mini-partie en détention aux **Baumettes**. Tu y croises des gens que tu as arrêtés,
+  tu te fais des alliés, tu prouves qu'on t'a piégé ou tu purges ta peine.
+
+### 4.3 🏰 Le Château d'If, prison secrète
+- Les plus gros trafiquants y sont enfermés et transférés en bateau.
+- Interroger les caïds au Château d'If débloque les grandes pistes de l'enquête.
+- Si le joueur y est enfermé : **évasion façon Monte-Cristo** (creuser, échanger avec le
+  détenu voisin, s'échapper à la nage jusqu'au Frioul).
+
+### 4.4 🚁 Les drones au-dessus des Baumettes
+- Mini-jeu d'action : abattre les drones et intercepter les colis lancés par-dessus les murs
+  (téléphones, drogue, armes blanches) avant qu'ils n'atteignent la cour.
+- Les colis récupérés contiennent parfois des indices (un numéro, un nom de bateau).
+
+---
+
+## 5. La vie hors du boulot
+
+### 5.1 L'appart du Panier
+- Une vue depuis la fenêtre qui change selon l'heure et la météo.
+- **💸 Factures** : loyer, électricité, courses.
+- **😴 Fatigue** et **🙂 moral** : ils influencent l'efficacité au travail le lendemain.
+
+### 5.2 La famille
+- **Ta fille** veut des baskets pour la rentrée.
+- **Ta mère** est malade et ses médicaments coûtent cher.
+- **Ton frère** a des « plans » (voir §6.10).
+
+### 5.3 Les activités du soir
+| Activité | Effet |
+|---|---|
+| 🍕 Pizza au feu de bois avec les collègues | Amitié, infos sur le boulot |
+| 🏖️ Baignade aux Catalans | Moral en hausse |
+| ⚽ Match au Vélodrome | Cher, moral au maximum |
+| 🎲 Cartes au bar du coin | Gagner ou perdre de l'argent, croiser des gens louches |
+| 🛋️ Dormir | Récupérer de l'énergie |
+
+### 5.4 Les voisins
+- **La voisine du dessus** cuisine trop, t'apporte des plats et pose trop de questions.
+- **Le patron du bar** connaît tout le monde, y compris Tonton Dédé.
+- **Un jeune du quartier** te demande de fermer les yeux sur un colis de son cousin.
+
+### 5.5 🕵️ Le mur d'enquête
+- Un tableau en liège dans l'appart, avec photos, tickets, numéros et un **fil rouge**.
+- Tu relies les indices récoltés (fouilles, détenus, drones, missions) pour remonter un
+  **réseau fictif** qui contrôle le port : *la Bande de la Bonne Mère*.
+- Chaque connexion juste débloque une mission ou un suspect. Le démantèlement complet mène à la fin secrète.
+
+---
+
+## 6. Les missions et lieux spéciaux
+
+### 6.1 🚢 Le port de Fos et les conteneurs
+- Un **scanner géant** : tu analyses l'image radio d'un conteneur et tu choisis où ouvrir.
+- Cocaïne dans des cargaisons de bananes, millions de cigarettes contrefaites, palettes de faux parfums.
+- Ce sont les **gros coups** : grosses primes, mais une erreur coûte cher (et le réseau se venge).
+
+### 6.2 🌊 Les go-fast dans les Calanques
+- Des missions de nuit en vedette, projecteur allumé, entre Sormiou et Morgiou.
+- Intercepter les zodiacs avant qu'ils ne déchargent leurs colis dans les criques.
+
+### 6.3 🛍️ Le marché noir de Noailles et de Belsunce
+- Des missions **en civil** : repérer les vendeurs à la sauvette (cigarettes, faux maillots de l'OM, faux sacs).
+- Suivre le vendeur jusqu'à l'entrepôt et remonter jusqu'au fournisseur.
+
+### 6.4 🏰 Le Château d'If
+Voir §4.3.
+
+### 6.5 🚁 Les drones des Baumettes
+Voir §4.4.
+
+### 6.6 ⚽ Le jour de match au Vélodrome
+- Contrôles autour du stade et au terminal pour les supporters qui rentrent de déplacement.
+- Fumigènes cachés dans les sacs, faux billets, revente au noir, supporters adverses à séparer.
+
+### 6.7 🐟 Le braconnage marin
+- Oursins hors saison, **mérou** (espèce protégée), **corail rouge** arraché, poissons des Calanques
+  vendus sous le manteau au quai des pêcheurs du Vieux-Port.
+- Inspections du quai des pêcheurs au petit matin.
+
+### 6.8 🎞️ Le flashback French Connection
+- Une mission spéciale dans le **Marseille des années 70**, avec une image sépia et une ambiance rétro.
+- Démanteler un labo d'héroïne, inspiré de la vraie histoire de la ville (personnages inventés).
+- Débloquée en trouvant de vieilles archives au fond du port.
+
+### 6.9 Les personnages récurrents
+- **Tonton Dédé**, pêcheur-contrebandier, revient avec des cachettes de plus en plus absurdes
+  (oursins dans un ballon de foot, cigarettes dans des pots de tapenade).
+- **Mamie Josette** rentre de Corse avec un cabas toujours plein : charcuterie ou contrebande ?
+- **Kévin l'influenceur** filme tout en direct et transporte des faux sacs « offerts par des marques ».
+- **Le Commandant Castagne**, ton chef à la radio : « Oh fada, tu l'as laissé passer ?! Ça m'escagasse ! »
+- **Fanny**, la chienne renifleuse (une malinoise), aboie sur les oursins.
+
+### 6.10 💰 Le blanchiment et ton frère
+- Ton frère cache des liasses dans des cartons de **savon de Marseille** et gère une **pizzeria de façade**.
+- Il te demande de l'aide : fermer les yeux, transporter un carton, mentir à l'inspection.
+- **Le dilemme :** le couvrir (argent, famille, soupçon) ou le dénoncer (carrière, mais famille brisée).
+
+---
+
+## 7. La progression
+
+- **Salaire** : une prime par bonne décision et une retenue par erreur.
+- **Améliorations** : scanner de coffre, chien renifleur, ventilateur, machine à café (ralentit le temps),
+  tampon automatique, lampe UV pour les faux billets.
+- **Jauges** : 💶 argent · 😴 fatigue · 🙂 moral · 👁️ soupçon · ⭐ réputation.
+- **Pots-de-vin** : « un petit plateau de fruits de mer » de Dédé pour fermer les yeux. Accepter ou refuser.
+
+---
+
+## 8. Les fins
+
+| Fin | Condition |
+|---|---|
+| 🏅 **Chef de la douane du port** | Honnête et efficace |
+| 🏝️ **Retraite dorée** | Corrompu·e mais jamais pris·e |
+| 🔒 **Les Baumettes** | Attrapé·e par l'inspection |
+| 🏰 **Évadé·e du Château d'If** | Enfermé·e au Château d'If puis évadé·e |
+| 👨‍👩‍👧 **Baraque à panisses** | Tu quittes la douane pour ta famille |
+| 🕵️ **Fin secrète** | La Bande de la Bonne Mère entièrement démantelée grâce au mur d'enquête |
+
+---
+
+## 9. Le style
+
+- **Couleurs** : bleu Méditerranée, blanc calcaire, ocre soleil. Sépia pour le flashback des années 70.
+- **Décor** : le port, les ferries, les grues, la Bonne Mère, le Château d'If au large.
+- **Dialogues** avec l'accent : *peuchère, fada, ça m'escagasse, tranquille, oh gari*.
+- Tout se joue à la souris ou au doigt.
+
+---
+
+## 10. Feuille de route
+
+- [ ] **Étape 1** : une journée au terminal avec papiers, interrogatoire et décision
+- [ ] **Étape 2** : la fouille des bagages et le scanner
+- [ ] **Étape 3** : la garde à vue (3 cellules) et les tuyaux des détenus
+- [ ] **Étape 4** : l'appart du Panier, les factures, la famille et les activités du soir
+- [ ] **Étape 5** : les jauges (argent, fatigue, moral, soupçon) et la sauvegarde
+- [ ] **Étape 6** : les personnages récurrents et les événements (mistral, match, croisière, mouettes)
+- [ ] **Étape 7** : le mur d'enquête et la Bande de la Bonne Mère
+- [ ] **Étape 8** : le port de Fos et le scanner de conteneurs
+- [ ] **Étape 9** : le marché noir de Noailles et le braconnage marin
+- [ ] **Étape 10** : les go-fast dans les Calanques et les drones des Baumettes
+- [ ] **Étape 11** : la prison du joueur, le Château d'If et l'évasion
+- [ ] **Étape 12** : ton frère et le blanchiment
+- [ ] **Étape 13** : le flashback French Connection
+- [ ] **Étape 14** : les fins
+
+---
+
+## 11. Boîte à idées
+
+*(Les nouvelles idées arrivent ici avant d'être rangées dans le document.)*
